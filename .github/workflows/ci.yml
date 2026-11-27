@@ -1,0 +1,19 @@
+name: ci
+on: [push, pull_request]
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node tools/build-tokens.mjs && git diff --exit-code shell-lab/styles/tokens.css qml-spike/Theme.qml
+      - run: node --test tests/unit/*.test.mjs
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install playwright pillow && python -m playwright install --with-deps chromium
+      - run: CHROME=$(python -c "from playwright.sync_api import sync_playwright as s; p=s().start(); print(p.chromium.executable_path)") python tests/ui/test_shell.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: screenshots, path: tests/ui/screenshots }

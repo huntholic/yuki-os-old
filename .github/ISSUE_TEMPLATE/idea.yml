@@ -1,0 +1,16 @@
+name: Idea
+description: Suggest a feature or change
+labels: [idea]
+body:
+  - type: textarea
+    id: problem
+    attributes: { label: What problem does this solve?, description: Who needs it and when? }
+    validations: { required: true }
+  - type: textarea
+    id: idea
+    attributes: { label: Your idea }
+  - type: checkboxes
+    id: calm
+    attributes:
+      label: Calm check
+      options: [{ label: "This doesn't add noise (badges, pop-ups, sounds) by default" }]

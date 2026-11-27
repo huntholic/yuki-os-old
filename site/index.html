@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YUKI OS — Silence is a feature</title>
+<meta name="description" content="YUKI OS is a calm, black-and-white desktop for everyone. Spaces that remember your work, a command bar that finds anything, and an assistant that asks first.">
+<style>
+  :root{--bg:#000;--fg:#f2f2f2;--mute:#9a9a9a;--line:rgba(255,255,255,.12);--card:#0b0b0b}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{width:min(1120px,calc(100% - 40px));margin:0 auto}
+  header{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.75);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;gap:14px;height:60px}
+  .mark{display:flex;align-items:center;gap:10px;font-weight:300;letter-spacing:.32em;text-decoration:none}
+  nav{margin-left:auto;display:flex;gap:20px;font-size:14px;color:var(--mute)}
+  nav a{text-decoration:none}nav a:hover{color:var(--fg)}
+  .hero{padding:90px 0 40px;text-align:center}
+  .hero h1{font-size:clamp(44px,8vw,96px);font-weight:200;letter-spacing:-.03em;line-height:1;margin:0}
+  .hero p{color:var(--mute);font-size:clamp(17px,2vw,21px);max-width:640px;margin:22px auto 30px}
+  .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-weight:500;font-size:15px}
+  .btn.pri{background:var(--fg);color:#000;border-color:var(--fg)}
+  .btn:hover{border-color:var(--fg)}
+  .btn:focus-visible,a:focus-visible,video:focus-visible{outline:2px solid #fff;outline-offset:3px}
+  .video{margin:40px auto 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#000;aspect-ratio:16/9}
+  .video video{display:block;width:100%;height:100%}
+  .note{font-size:13px;color:var(--mute);text-align:center;margin-top:12px}
+  section{padding:80px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(28px,4vw,42px);font-weight:300;letter-spacing:-.02em;margin:0 0 10px}
+  .lede{color:var(--mute);max-width:620px;margin:0 0 40px}
+  .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+  figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  figure img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+  figcaption{padding:16px 18px 18px}
+  figcaption b{display:block;font-weight:500;margin-bottom:4px}
+  figcaption span{color:var(--mute);font-size:14.5px}
+  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .grid3>div{background:var(--bg);padding:22px}
+  .grid3 b{font-weight:500}.grid3 p{color:var(--mute);font-size:14.5px;margin:6px 0 0}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  td,th{text-align:left;padding:14px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-weight:500;color:var(--mute);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+  .tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12.5px;border:1px solid var(--line);white-space:nowrap}
+  .tag.ok{background:var(--fg);color:#000;border-color:var(--fg)}
+  kbd{font:13px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px}
+  footer{padding:50px 0 70px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+  footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
+  @media (max-width:640px){nav{display:none}.hero{padding-top:60px}section{padding:56px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="mark" href="#top" aria-label="YUKI OS home"><svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="none" stroke="#fff" stroke-width="3"/><path d="M14 46 L50 18" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>YUKI</a>
+  <nav aria-label="Sections"><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="#status">Status</a><a href="#try">Try it</a></nav>
+</div></header>
+
+<main id="top">
+  <div class="wrap hero">
+    <h1>Silence is a feature.</h1>
+    <p>YUKI OS is a calm, black-and-white desktop for everyone. Spaces that remember your work, a command bar that finds anything, and an assistant that always asks first.</p>
+    <div class="cta">
+      <a class="btn pri" href="https://claude.ai/artifact/RJsuJZhn7Tk31mWM7a1dUm">Open the live shell lab</a>
+      <a class="btn" href="#status">What works today</a>
+    </div>
+    <div class="video"><video controls playsinline preload="metadata" poster="media/poster.jpg" aria-label="YUKI OS demo video, about 75 seconds, with on-screen captions"><source src="media/yuki-demo.mp4" type="video/mp4"></video></div>
+    <p class="note">A short captioned tour. Recorded from the shell lab — no mock-ups, no edits.</p>
+  </div>
+
+  <section id="features"><div class="wrap">
+    <h2>Calm by design</h2>
+    <p class="lede">Pure black and white, with a quiet manga touch — ink, panels and even gutters. Nothing blinks for attention.</p>
+    <div class="feat">
+      <figure><img src="media/shot-flow-snap.jpg" alt="Files and Notes snapped side by side with even gutters" loading="lazy"><figcaption><b>Yuki Flow</b><span>Spaces for work, study, creative time and play. Each keeps its windows, wallpaper, widgets and Silent Mode. Switching never closes anything.</span></figcaption></figure>
+      <figure><img src="media/shot-command.jpg" alt="Yuki Command showing a file result" loading="lazy"><figcaption><b>Yuki Command — <kbd>Ctrl</kbd> <kbd>K</kbd></b><span>Apps, files, settings, actions, maths, unit conversion and timers. Fully offline.</span></figcaption></figure>
+      <figure><img src="media/shot-memory-lane.jpg" alt="Files app searching with Memory Lane" loading="lazy"><figcaption><b>Memory Lane</b><span>Find files the way you remember them — “pdf from last week”. It reads inside files only after you say yes.</span></figcaption></figure>
+      <figure><img src="media/shot-assist.jpg" alt="Yuki Assist asking permission to add a calendar event" loading="lazy"><figcaption><b>Yuki Assist</b><span>Adds events, notes and timers — after asking. Every action is logged. It never deletes your files.</span></figcaption></figure>
+      <figure><img src="media/shot-brief.jpg" alt="Daily Brief with today's events, tasks and recent files" loading="lazy"><figcaption><b>Daily Brief</b><span>Your day on one quiet screen: events, tasks, recent files and only what's important.</span></figcaption></figure>
+      <figure><img src="media/shot-custom-wallpaper.jpg" alt="Appearance settings with a custom wallpaper" loading="lazy"><figcaption><b>Ensō, or your own picture</b><span>An original ink-brush wallpaper by default. Or any picture — fill, fit or centre, black-and-white or colour.</span></figcaption></figure>
+    </div>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2>For everyone</h2>
+    <p class="lede">Accessibility is built in, not bolted on.</p>
+    <div class="grid3">
+      <div><b>Keyboard for everything</b><p><kbd>F6</kbd> moves between regions; every window, menu and widget works without a mouse.</p></div>
+      <div><b>Screen readers</b><p>Every control has a name; changes are announced.</p></div>
+      <div><b>See it your way</b><p>Light, dark, high contrast, text size, density, reduced motion.</p></div>
+      <div><b>Touch and phone</b><p>Large targets, long-press menus, a layout for small screens.</p></div>
+    </div>
+  </div></section>
+
+  <section id="privacy"><div class="wrap">
+    <h2>Your stuff stays yours</h2>
+    <p class="lede">No telemetry. No accounts. No network calls. Files live on your device. When YUKI wants to look inside your files or act for you, it asks — and you can change your mind any time.</p>
+  </div></section>
+
+  <section id="status"><div class="wrap">
+    <h2>What works today</h2>
+    <p class="lede">An honest status. YUKI is a public preview, not an installable OS yet.</p>
+    <table>
+      <thead><tr><th scope="col">Part</th><th scope="col">Status</th><th scope="col">Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Desktop, windows, taskbar, spaces, notifications, Command</td><td><span class="tag ok">Working</span></td><td>In the shell lab</td></tr>
+        <tr><td>15 apps — Files, Notes, Calendar, Tasks, Terminal, Monitor, Media and more</td><td><span class="tag ok">Working</span></td><td>Files use private browser storage</td></tr>
+        <tr><td>Memory Lane, Yuki Assist, Workflows</td><td><span class="tag ok">Working</span></td><td>Assist has no language model yet — and says so</td></tr>
+        <tr><td>Wi-Fi, Bluetooth, power, real screenshots</td><td><span class="tag">Needs native build</span></td><td>Shown disabled, with the reason</td></tr>
+        <tr><td>Installable image (Fedora Atomic + KWin + Qt/QML)</td><td><span class="tag">Written, not booted</span></td><td>Next milestone</td></tr>
+      </tbody>
+    </table>
+    <p class="note" style="text-align:left">Checked by 90 unit tests and 163 automated UI checks.</p>
+  </div></section>
+
+  <section id="try"><div class="wrap">
+    <h2>Try it</h2>
+    <p class="lede">Open the <a href="https://claude.ai/artifact/RJsuJZhn7Tk31mWM7a1dUm">live shell lab</a>, or run it yourself — any modern browser, nothing to install.</p>
+    <pre style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;overflow:auto;font:14px/1.7 ui-monospace,Menlo,monospace">git clone &lt;repository&gt; yuki &amp;&amp; cd yuki
+python3 -m http.server 8080 -d shell-lab
+# open http://localhost:8080</pre>
+    <p style="color:var(--mute)">Open source under the MIT licence. Contributions welcome — the one rule: never fake functionality.</p>
+  </div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>YUKI OS · public preview 0.4.0 · MIT</span>
+  <span>Silence is a feature.</span>
+</div></footer>
+</body>
+</html>
