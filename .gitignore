@@ -1,0 +1,8 @@
+# Lab-only reference images: not licensed, never published
+shell-lab/assets/wallpapers/reference/*.png
+# Test output (CI uploads these as artifacts)
+tests/ui/screenshots/
+node_modules/
+__pycache__/
+*.log
+output/
