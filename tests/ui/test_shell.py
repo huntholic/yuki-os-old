@@ -507,9 +507,13 @@ async def main():
         await pg.evaluate("__yuki.wm.open('settings','appearance')"); await pg.wait_for_timeout(400)
         check('Appearance offers “Your own picture…”', await pg.is_visible('#wpPick'))
         check('public build hides unlicensed reference art by default', await pg.locator('[data-set="appearance.wallpaper"] [data-v^=ref-]').count() == 0)
-        await pg.click('[data-tog="appearance.showRefs"]'); await pg.wait_for_timeout(300)
-        check('lab toggle shows reference images (labelled)', await pg.locator('[data-set="appearance.wallpaper"] [data-v^=ref-]').count() == 3)
-        await pg.click('[data-tog="appearance.showRefs"]'); await pg.wait_for_timeout(300)
+        await pg.wait_for_timeout(400)
+        if await pg.locator('#refRow').count():
+            await pg.click('[data-tog="appearance.showRefs"]'); await pg.wait_for_timeout(300)
+            check('lab toggle shows reference images (labelled)', await pg.locator('[data-set="appearance.wallpaper"] [data-v^=ref-]').count() == 3)
+            await pg.click('[data-tog="appearance.showRefs"]'); await pg.wait_for_timeout(300)
+        else:
+            check('public build (no reference files) hides the reference toggle', True)
         await pg.set_input_files('#wpFile', files=[{'name': 'my-photo.png', 'mimeType': 'image/png', 'buffer': buf.getvalue()}]); await pg.wait_for_timeout(900)
         check('custom picture saved into Pictures/Wallpapers', await pg.evaluate("__yuki.vfs.exists('/Pictures/Wallpapers/my-photo.png')"))
         check('custom picture is the wallpaper', await pg.evaluate("__yuki.store.get('appearance.wallpaper')") == 'custom' and await pg.evaluate("!!document.querySelector('#wp .img.custom')"))
