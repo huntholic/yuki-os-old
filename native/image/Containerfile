@@ -1,0 +1,34 @@
+# YUKI OS image — UNVERIFIED (see native/README.md)
+# Base: Fedora Kinoite (KDE Plasma, atomic, bootc-compatible). Pin a version for reproducible builds.
+ARG FEDORA_VERSION=43
+FROM quay.io/fedora-ostree-desktops/kinoite:${FEDORA_VERSION}
+
+LABEL org.opencontainers.image.title="YUKI OS" \
+      org.opencontainers.image.description="Calm black-and-white desktop on Fedora Kinoite" \
+      org.opencontainers.image.licenses="MIT" \
+      containers.bootc="1"
+
+# Fonts + tools the shell needs. Nothing that phones home.
+RUN dnf -y install inter-fonts jetbrains-mono-fonts-all plasma-workspace-wayland \
+      && dnf -y remove plasma-welcome || true \
+      && dnf clean all
+
+# Shell look-and-feel, KWin policy, colours and wallpaper
+COPY native/shell/            /usr/share/plasma/shells/org.yuki.desktop/
+COPY native/kwin/yuki-tiling/ /usr/share/kwin/scripts/yuki-tiling/
+COPY qml-spike/Theme.qml      /usr/share/plasma/shells/org.yuki.desktop/contents/ui/Theme.qml
+COPY native/image/files/      /
+
+# Memory Lane index service (user unit, opt-in; disabled until the user turns it on)
+COPY native/services/yuki-indexd.service /usr/lib/systemd/user/yuki-indexd.service
+COPY native/polkit/org.yuki.settings.policy /usr/share/polkit-1/actions/
+
+# Flathub for apps; Flatpaks keep apps sandboxed and separate from the OS image
+RUN mkdir -p /etc/flatpak/remotes.d && \
+    curl -fsSL https://dl.flathub.org/repo/flathub.flatpakrepo -o /etc/flatpak/remotes.d/flathub.flatpakrepo
+
+# Security baseline: keep SELinux enforcing and firewalld on (do not weaken for convenience)
+RUN systemctl enable firewalld.service && \
+    sed -i 's/^SELINUX=.*/SELINUX=enforcing/' /etc/selinux/config
+
+RUN bootc container lint

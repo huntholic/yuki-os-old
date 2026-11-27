@@ -1,0 +1,14 @@
+[Plugins]
+yuki-tilingEnabled=true
+
+[Desktops]
+Number=5
+Rows=1
+Name_1=Work
+Name_2=Study
+Name_3=Creative
+Name_4=Play
+Name_5=Personal
+
+[Windows]
+BorderlessMaximizedWindows=true

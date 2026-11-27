@@ -1,0 +1,4 @@
+{
+  "KPlugin": { "Id": "org.yuki.desktop", "Name": "YUKI", "Description": "YUKI shell — calm black-and-white desktop", "License": "MIT", "Version": "0.1.0" },
+  "KPackageStructure": "Plasma/Shell"
+}

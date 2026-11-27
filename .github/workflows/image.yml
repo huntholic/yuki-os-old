@@ -1,0 +1,20 @@
+# Build + sign the YUKI OS image — UNVERIFIED (never run). Manual trigger only until it is proven.
+name: image
+on: { workflow_dispatch: {} }
+permissions: { contents: read, packages: write, id-token: write }
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build tokens
+        run: node tools/build-tokens.mjs
+      - name: Build image
+        run: podman build -t ghcr.io/${{ github.repository_owner }}/yuki-os:dev -f native/image/Containerfile .
+      - name: Push
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | podman login ghcr.io -u ${{ github.actor }} --password-stdin
+          podman push ghcr.io/${{ github.repository_owner }}/yuki-os:dev
+      - uses: sigstore/cosign-installer@v3
+      - name: Sign (keyless)
+        run: cosign sign --yes ghcr.io/${{ github.repository_owner }}/yuki-os:dev

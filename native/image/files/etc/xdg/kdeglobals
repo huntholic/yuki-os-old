@@ -1,0 +1,8 @@
+[General]
+ColorScheme=YukiDark
+font=Inter,10,-1,5,400,0,0,0,0,0
+fixed=JetBrains Mono,10,-1,5,400,0,0,0,0,0
+
+[KDE]
+LookAndFeelPackage=org.yuki.desktop
+AnimationDurationFactor=0.7

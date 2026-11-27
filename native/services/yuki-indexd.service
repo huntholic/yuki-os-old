@@ -1,0 +1,26 @@
+# Memory Lane index — UNVERIFIED. User service, OFF by default (consent is asked in Settings → Privacy).
+[Unit]
+Description=YUKI Memory Lane file index (local only)
+Documentation=file:///usr/share/doc/yuki/YUKI_SECURITY.md
+
+[Service]
+ExecStart=/usr/libexec/yuki-indexd --home %h --db %h/.local/share/yuki/index.db
+Restart=on-failure
+Nice=15
+IOSchedulingClass=idle
+# Hardening: no network, read-only system, can only write its own database
+PrivateNetwork=yes
+RestrictAddressFamilies=AF_UNIX
+ProtectSystem=strict
+ReadWritePaths=%h/.local/share/yuki
+ProtectHome=read-only
+NoNewPrivileges=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictRealtime=yes
+SystemCallFilter=@system-service
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=default.target

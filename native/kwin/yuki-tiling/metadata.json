@@ -1,0 +1,5 @@
+{
+  "KPlugin": { "Id": "yuki-tiling", "Name": "YUKI snapping", "Description": "Snap windows to halves and quarters with even gutters; keyboard first.", "License": "MIT", "Version": "0.1.0" },
+  "X-Plasma-API": "javascript",
+  "KPackageStructure": "KWin/Script"
+}
