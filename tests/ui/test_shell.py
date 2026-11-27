@@ -10,6 +10,7 @@ from playwright.async_api import async_playwright
 ROOT = os.path.join(os.path.dirname(__file__), '..', '..', 'shell-lab')
 SHOTS = os.path.join(os.path.dirname(__file__), 'screenshots')
 CHROME = os.environ.get('CHROME', '/usr/bin/google-chrome')
+NO_REFS = not os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'shell-lab', 'assets', 'wallpapers', 'reference', 'wall-eyes.png'))
 os.makedirs(SHOTS, exist_ok=True)
 
 def serve():
@@ -30,7 +31,8 @@ async def fresh(browser, url, vp=(1440, 900), storage=None, reduced=True):
     pg = await ctx.new_page()
     errors = []
     pg.on('pageerror', lambda e: errors.append(str(e)))
-    pg.on('console', lambda m: m.type == 'error' and 'favicon' not in m.text and errors.append(m.text))
+    # In a public clone the unlicensed reference images are absent by design; their expected 404s are not app errors.
+    pg.on('console', lambda m: m.type == 'error' and 'favicon' not in m.text and not (NO_REFS and '404' in m.text) and errors.append(m.text))
     if storage is not None:
         await pg.goto(url + 'index.html?blank')
         await pg.evaluate("s => { localStorage.clear(); for (const [k,v] of Object.entries(s)) localStorage.setItem(k, v); }", storage)
