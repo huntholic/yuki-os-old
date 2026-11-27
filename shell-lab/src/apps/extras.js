@@ -6,7 +6,7 @@ import { renderWallpaper } from '../shell/wallpaper.js';
 import { fileIcon, fmtDate } from './files.js';
 import { todayStr } from './calendar.js';
 
-const CATEGORIES = { Essentials: ['files', 'notes', 'calendar', 'tasks', 'brief'], Tools: ['terminal', 'monitor', 'clipboard', 'screenshot', 'assist'], Media: ['media'], System: ['settings', 'library', 'about', 'welcome'] };
+const CATEGORIES = { Essentials: ['files', 'notes', 'calendar', 'tasks', 'brief'], Internet: ['web', 'software'], Tools: ['terminal', 'monitor', 'clipboard', 'screenshot', 'assist'], Media: ['media'], System: ['settings', 'library', 'about', 'welcome'] };
 
 export function clipboardApp(ctx) {
   return {
@@ -116,14 +116,15 @@ export function libraryApp(ctx) {
     mount(body) {
       const { store, apps } = ctx;
       body.innerHTML = `<div style="padding:var(--pad) var(--pad) 0"><input class="field" id="lq" placeholder="Search apps" aria-label="Search apps"></div><div id="lib"></div>
-        <p class="faint" style="padding:0 var(--pad) var(--pad);font-size:var(--t-sm)">In the native build the App Library also lists Flatpak apps from Flathub, with their permissions shown before install.</p>`;
+        <p class="faint" style="padding:0 var(--pad) var(--pad);font-size:var(--t-sm)">Get more apps in Software. In YUKI OS, installed Flatpak apps appear here too.</p>`;
       function draw(q = '') {
         const pinned = store.get('pinned');
         $('#lib', body).innerHTML = Object.entries(CATEGORIES).map(([cat, ids]) => {
           const list = ids.filter(id => apps[id] && (!q || apps[id].name.toLowerCase().includes(q)));
           return list.length ? `<h3 class="label" style="margin:16px var(--pad) 0">${cat}</h3><div class="lib">${list.map(id => `<div class="libcell"><button data-open="${id}"><span class="ico">${ic(apps[id].icon)}</span><span>${esc(apps[id].name)}</span></button><button class="ibtn pin" data-pin="${id}" aria-pressed="${pinned.includes(id)}" aria-label="${pinned.includes(id) ? 'Unpin' : 'Pin'} ${esc(apps[id].name)} ${pinned.includes(id) ? 'from' : 'to'} the taskbar">${ic('pin')}</button></div>`).join('')}</div>` : '';
-        }).join('') || `<div class="empty"><b>No apps match.</b></div>`;
+        }).join('') + (() => { const wa = store.get('webapps').filter(w => !q || w.name.toLowerCase().includes(q)); return wa.length ? `<h3 class="label" style="margin:16px var(--pad) 0">Web apps</h3><div class="lib">${wa.map(w => `<div class="libcell"><button data-web="${esc(w.url)}"><span class="ico">${ic('globe')}</span><span>${esc(w.name)}</span></button></div>`).join('')}</div>` : ''; })() || `<div class="empty"><b>No apps match.</b></div>`;
         $$('[data-open]', body).forEach(b => (b.onclick = () => ctx.openApp(b.dataset.open)));
+        $$('[data-web]', body).forEach(b => (b.onclick = () => import('./web.js').then(m => m.openExternal(b.dataset.web, ctx))));
         $$('[data-pin]', body).forEach(b => (b.onclick = () => { const id = b.dataset.pin, p = store.get('pinned'); store.set('pinned', p.includes(id) ? p.filter(x => x !== id) : [...p, id]); draw($('#lq', body).value.toLowerCase()); announce(p.includes(id) ? 'Unpinned' : 'Pinned to taskbar'); }));
       }
       $('#lq', body).oninput = e => draw(e.target.value.trim().toLowerCase());

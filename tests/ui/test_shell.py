@@ -406,7 +406,7 @@ async def main():
         await unlock(pg)
         check('files live in real private storage (OPFS)', await pg.evaluate("__yuki.vfs.backend") == 'opfs')
         check('first run seeds home folders and sample notes', await pg.evaluate("(async () => (await __yuki.vfs.list('/Notes')).length)()") >= 2)
-        for app in ['files','notes','calendar','tasks','terminal','brief','assist','monitor','media','clipboard','screenshot','library']:
+        for app in ['files','notes','calendar','tasks','terminal','brief','assist','monitor','media','clipboard','screenshot','library','web','software']:
             await pg.evaluate(f"__yuki.wm.open('{app}')"); await pg.wait_for_timeout(500)
             bad = await unnamed_controls(pg)
             check(f'{app}: opens and every control is named', (await pg.evaluate(FRONT))['app'] == app and not bad, bad[:2])
@@ -541,6 +541,34 @@ async def main():
         await pg.evaluate("(() => { const w = __yuki.wm.front().el; w.style.left = '20px'; w.style.top = '20px'; })()")
         await pg.keyboard.press('Alt+3'); await pg.wait_for_timeout(900); await pg.keyboard.press('Alt+1'); await pg.wait_for_timeout(1100)
         check('windows stay above widgets after switching spaces', await pg.evaluate("(() => { const r = document.querySelector('#widgets .wd').getBoundingClientRect(); const el = document.elementFromPoint(r.left + 30, r.top + 30); return !!el?.closest('.win'); })()"))
+        await pg.evaluate("__yuki.wm.close(__yuki.wm.front())")
+
+        # Web + Software
+        await pg.evaluate("__yuki.wm.open('web')"); await pg.wait_for_timeout(500)
+        check('Web app opens with an address bar', await pg.is_visible('#wIn'))
+        check('Web opens with an empty address bar', await pg.input_value('#wIn') == '')
+        await ctx.route('https://www.google.com/**', lambda r: r.fulfill(status=200, body='ok'))  # tests run offline
+        await pg.fill('#wIn', 'manga ink pens')
+        async with ctx.expect_page() as newp: await pg.keyboard.press('Enter')
+        np = await newp.value
+        check('Web searches Google in a real new tab', 'google.com/search?q=manga' in np.url); await np.close()
+        await pg.fill('#wIn', 'youtube.com'); await pg.click('#wAdd'); await pg.wait_for_timeout(200); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(300)
+        check('“Add as web app” saves the site', await pg.evaluate("__yuki.store.get('webapps').some(w => w.url === 'https://youtube.com/')"))
+        await pg.screenshot(path=f'{SHOTS}/27-web.png')
+        await pg.evaluate("__yuki.wm.close(__yuki.wm.front())")
+        await pg.keyboard.press('Control+k'); await pg.keyboard.type('youtube'); await pg.wait_for_timeout(250)
+        check('Command lists the web app', 'Web app · youtube.com' in (await pg.text_content('#cmdres')))
+        await pg.fill('#cmdq', 'wikipedia.org'); await pg.wait_for_timeout(250)
+        check('Command offers to open a typed address', 'Open wikipedia.org' in (await pg.text_content('#cmdres')))
+        await pg.keyboard.press('Escape')
+        await pg.evaluate("__yuki.wm.open('software')"); await pg.wait_for_timeout(500)
+        await pg.fill('#sq', 'chrome'); await pg.wait_for_timeout(200)
+        check('Software finds Google Chrome (Flathub ID shown)', 'com.google.Chrome' in (await pg.text_content('#sl')))
+        check('Install is honestly disabled in the lab', await pg.get_attribute('.sapp .btn.pri', 'aria-disabled') == 'true')
+        await pg.click('[data-copy*="com.google.Chrome"]'); await pg.wait_for_timeout(200)
+        check('Software copies the real install command', await pg.evaluate("__yuki.store.get('clipboard')[0]?.text") == 'flatpak install flathub com.google.Chrome')
+        bad = await unnamed_controls(pg); check('Software: every control is named', not bad, bad[:2])
+        await pg.screenshot(path=f'{SHOTS}/28-software.png')
         await pg.evaluate("__yuki.wm.close(__yuki.wm.front())")
         await ctx.close()
         stage2_errors += e9

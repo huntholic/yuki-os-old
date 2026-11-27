@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>YUKI film stage</title>
+<style>
+  html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#000;color:#f2f2f2;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  #bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 55% at 62% 50%,rgba(255,255,255,.055),transparent 70%),#030303}
+  #ring{position:absolute;right:-260px;top:50%;width:1200px;height:1200px;transform:translateY(-50%);opacity:.05}
+  #grain{position:absolute;inset:0;opacity:.035;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>")}
+  #frame{position:absolute;overflow:hidden;background:#000;border-radius:16px;box-shadow:0 0 0 1px rgba(255,255,255,.13),0 50px 140px rgba(0,0,0,.75),0 0 120px rgba(255,255,255,.04)}
+  #frame img{position:absolute;left:0;top:0;width:1440px;height:810px;transform-origin:0 0}
+  #shade{position:absolute;inset:0;background:#000;pointer-events:none}
+  #copy{position:absolute;left:120px;width:470px;top:0;height:1080px;display:flex;flex-direction:column;justify-content:center}
+  #num{font:500 15px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.18em;color:#8d8d8d;margin-bottom:22px}
+  #h{font-weight:300;font-size:60px;line-height:1.04;letter-spacing:-.028em;margin:0}
+  #h span{display:inline-block;white-space:pre}
+  #sub{font-weight:400;font-size:23px;line-height:1.5;color:#a9a9a9;margin-top:24px}
+  #dots{display:flex;gap:8px;margin-top:46px}
+  #dots i{display:block;height:3px;width:22px;border-radius:2px;background:rgba(255,255,255,.18)}
+  #dots i.on{background:#fff;width:44px}
+  #card{position:absolute;inset:0;display:grid;place-content:center;text-align:center;justify-items:center}
+  #card svg{width:150px;height:150px;margin-bottom:34px}
+  #word{font-weight:200;font-size:112px;line-height:1;white-space:nowrap}
+  #tag{font-weight:300;font-size:30px;color:#bdbdbd;margin-top:30px}
+  #small{font:400 18px Inter;color:#7e7e7e;margin-top:38px;letter-spacing:.02em}
+</style></head>
+<body>
+<div id="bg"></div>
+<svg id="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="250 400" transform="rotate(-70 50 50)"/></svg>
+<div id="frame"><img id="img" alt=""><div id="shade"></div></div>
+<div id="copy"><div id="num"></div><h1 id="h"></h1><div id="sub"></div><div id="dots"></div></div>
+<div id="card"><svg viewBox="0 0 64 64"><circle id="c" cx="32" cy="32" r="22" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" pathLength="100" stroke-dasharray="100" transform="rotate(-100 32 32)"/><path id="l" d="M14 46 L50 18" stroke="#fff" stroke-width="3.2" stroke-linecap="round" pathLength="100" stroke-dasharray="100"/></svg>
+  <div id="word"></div><div id="tag"></div><div id="small"></div></div>
+<div id="grain"></div>
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const eo = x => 1 - Math.pow(1 - x, 3);                     // ease-out cubic
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const lerp = (a, b, x) => a + (b - a) * x;
+const FR = { x: 650, y: 216, w: 1150, h: 647 };              // device frame on the canvas
+const VW = 1440, VH = 810;
+let S = null, words = [];
+
+function camFor(rect, pad) {
+  if (!rect) return { x: 0, y: 0, w: VW, h: VH };
+  let [x, y, w, h] = rect; x -= pad; y -= pad; w += 2 * pad; h += 2 * pad;
+  const A = VW / VH;
+  if (w / h > A) { const nh = w / A; y -= (nh - h) / 2; h = nh; } else { const nw = h * A; x -= (nw - w) / 2; w = nw; }
+  if (w < VW / 2.1) { const k = (VW / 2.1) / w; x -= (w * k - w) / 2; y -= (h * k - h) / 2; w *= k; h *= k; }
+  if (w > VW) { w = VW; h = VH; }
+  x = clamp(x, 0, VW - w); y = clamp(y, 0, VH - h);
+  return { x, y, w, h };
+}
+function cameraAt(t) {
+  let cur = camFor(null), from = cur, start = -1, to = cur;
+  for (const e of S.events) {
+    if (e.t > t) break;
+    // value at e.t given the transition in progress
+    if (start >= 0) { const k = eio(prog(e.t, start, start + 1.1)); cur = { x: lerp(from.x, to.x, k), y: lerp(from.y, to.y, k), w: lerp(from.w, to.w, k), h: lerp(from.h, to.h, k) }; }
+    from = cur; to = camFor(e.rect, e.pad); start = e.t;
+  }
+  if (start < 0) return cur;
+  const k = eio(prog(t, start, start + 1.1));
+  return { x: lerp(from.x, to.x, k), y: lerp(from.y, to.y, k), w: lerp(from.w, to.w, k), h: lerp(from.h, to.h, k) };
+}
+
+window.setup = (scene) => {
+  S = scene;
+  const film = scene.kind === 'footage';
+  $('frame').style.display = film ? '' : 'none';
+  $('copy').style.display = film ? '' : 'none';
+  $('card').style.display = film ? 'none' : '';
+  if (film) {
+    $('num').textContent = `${String(scene.index).padStart(2, '0')} — ${String(scene.total).padStart(2, '0')}`;
+    $('h').innerHTML = scene.title.split(' ').map(w => `<span>${w} </span>`).join('');
+    words = [...$('h').children];
+    $('sub').textContent = scene.sub;
+    $('dots').innerHTML = Array.from({ length: scene.total }, (_, i) => `<i class="${i + 1 === scene.index ? 'on' : ''}"></i>`).join('');
+  } else {
+    $('word').textContent = 'YUKI';
+    $('tag').textContent = 'Silence is a feature.';
+    $('small').textContent = scene.kind === 'outro' ? 'Public preview  ·  Open source (MIT)  ·  Native build in progress' : '';
+  }
+};
+
+window.render = async (t) => {
+  const L = S.length;
+  if (S.kind === 'footage') {
+    const idx = Math.min(S.frames - 1, Math.max(0, Math.round(t * 30)));
+    const img = $('img'), src = `../raw/${S.id}/${String(idx).padStart(5, '0')}.jpg`;
+    if (!img.src.endsWith(src.slice(2))) { img.src = src; await img.decode(); }
+    // frame geometry: first scene grows out of full-bleed
+    let f = FR, r = 16;
+    if (S.index === 1) { const k = eio(prog(t, 1.0, 2.4)); f = { x: lerp(0, FR.x, k), y: lerp(0, FR.y, k), w: lerp(1920, FR.w, k), h: lerp(1080, FR.h, k) }; r = lerp(0, 16, k); }
+    const fr = $('frame'); Object.assign(fr.style, { left: f.x + 'px', top: f.y + 'px', width: f.w + 'px', height: f.h + 'px', borderRadius: r + 'px' });
+    // camera + a slow push-in for life
+    const c = cameraAt(t), push = 1 - 0.025 * (t / L), cw = c.w * push, ch = c.h * push, cx = c.x + (c.w - cw) / 2, cy = c.y + (c.h - ch) / 2;
+    const s = f.w / cw;
+    img.style.transform = `translate(${-cx * s}px, ${-cy * s}px) scale(${s})`;
+    $('shade').style.opacity = String(Math.max(1 - prog(t, 0, .45), prog(t, L - .45, L)));
+    // copy
+    const t0 = S.index === 1 ? 1.9 : .25, out = prog(t, L - .55, L - .1);
+    $('num').style.opacity = String(eo(prog(t, t0, t0 + .5)) * (1 - out));
+    words.forEach((w, i) => { const k = eo(prog(t, t0 + .12 + i * .08, t0 + .8 + i * .08)); w.style.opacity = String(k * (1 - out)); w.style.transform = `translateY(${(1 - k) * 30 - out * 12}px)`; w.style.filter = `blur(${(1 - k) * 6}px)`; });
+    const ks = eo(prog(t, t0 + .55, t0 + 1.25));
+    $('sub').style.opacity = String(ks * (1 - out)); $('sub').style.transform = `translateY(${(1 - ks) * 16}px)`;
+    $('dots').style.opacity = String(eo(prog(t, t0 + .3, t0 + 1)) * (1 - out));
+    $('copy').style.transform = `translateY(${-out * 8}px)`;
+  } else {
+    const intro = S.kind === 'intro';
+    const a = intro ? .3 : .4;
+    $('c').style.strokeDashoffset = String(100 - 100 * eio(prog(t, a, a + 1.4)));
+    $('l').style.strokeDashoffset = String(100 - 100 * eo(prog(t, a + 1.15, a + 1.7)));
+    const kw = eo(prog(t, a + 1.3, a + 2.4));
+    const word = $('word'); word.style.opacity = String(kw); word.style.letterSpacing = lerp(.62, .34, kw) + 'em'; word.style.paddingLeft = lerp(.62, .34, kw) + 'em';
+    const kt = eo(prog(t, a + 2.1, a + 2.9)); $('tag').style.opacity = String(kt); $('tag').style.transform = `translateY(${(1 - kt) * 14}px)`;
+    const km = eo(prog(t, a + 2.7, a + 3.4)); $('small').style.opacity = String(km);
+    const fade = prog(t, L - .7, L);
+    $('card').style.opacity = String(1 - fade);
+    $('card').style.transform = `scale(${1 + 0.03 * (t / L)})`;
+  }
+  $('ring').style.transform = `translateY(-50%) rotate(${t * 2}deg)`;
+  $('ring').style.opacity = S.kind === 'footage' ? '.022' : '0';
+  await new Promise(r => requestAnimationFrame(() => r()));
+};
+</script>
+</body></html>

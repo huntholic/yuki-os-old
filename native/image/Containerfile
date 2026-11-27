@@ -23,6 +23,10 @@ COPY native/image/files/      /
 COPY native/services/yuki-indexd.service /usr/lib/systemd/user/yuki-indexd.service
 COPY native/polkit/org.yuki.settings.policy /usr/share/polkit-1/actions/
 
+# Browser: Kinoite ships Firefox in the base image; we keep it as the default browser.
+# Apps: Discover (in Kinoite) is shown as "Software" and installs Flatpaks from Flathub.
+# Chrome, Brave, Edge etc. are one click away there — never preinstalled without asking.
+RUN rpm -q firefox plasma-discover plasma-discover-flatpak
 # Flathub for apps; Flatpaks keep apps sandboxed and separate from the OS image
 RUN mkdir -p /etc/flatpak/remotes.d && \
     curl -fsSL https://dl.flathub.org/repo/flathub.flatpakrepo -o /etc/flatpak/remotes.d/flathub.flatpakrepo

@@ -8,20 +8,20 @@ YUKI OS is an open-source, Linux-based desktop built around calm. One clean task
 
 ## Long description (150 words)
 Most desktops compete for attention. YUKI OS is designed to give it back. Notifications wait quietly in Silent Mode. Yuki Flow keeps separate spaces for work, study, creative time and play — switching never closes anything. Yuki Command (Ctrl K) opens apps, finds files by what you remember ("pdf from last week"), does maths and converts units, fully offline. Yuki Assist can add events, notes and timers, but asks permission for each kind of action and keeps a log you can read. The look is pure black and white, with an original ink-brush Ensō wallpaper — or any picture of your own.
-Today, YUKI runs as a complete shell lab in the browser, with 15 working apps and 250+ automated checks. The native build — Fedora Atomic, KWin and Qt/QML — is written and being brought up next.
+Today, YUKI runs as a complete shell lab in the browser, with 17 working apps and 260+ automated checks. The native build — Fedora Atomic, KWin and Qt/QML — is written and being brought up next.
 
 ## Facts
 | | |
 |---|---|
-| Status | Public preview (shell lab 0.4.0). Not installable yet. |
+| Status | Public preview (shell lab 0.5.0). Not installable yet. |
 | Licence | MIT |
 | Built with | Plain JavaScript modules, no dependencies (lab) · Fedora bootc, KWin, Qt 6/QML (native, in progress) |
-| Apps | Files, Notes, Calendar, Tasks, Terminal, System Monitor, Media, Clipboard, Screenshot, App Library, Daily Brief, Yuki Assist, Settings, Welcome, About |
-| Tests | 90 unit tests, 163 UI checks |
+| Apps | Web, Software, Files, Notes, Calendar, Tasks, Terminal, System Monitor, Media, Clipboard, Screenshot, App Library, Daily Brief, Yuki Assist, Settings, Welcome, About |
+| Tests | 91 unit tests, 174 UI checks |
 | Privacy | No telemetry, no network calls, files stay on your device |
 
 ## Assets
-- Demo video: `docs/media/yuki-demo.mp4` (1600×900, 75 s)
+- Film: `docs/media/yuki-film.mp4` (1920×1080, 90 s, with music)
 - Preview GIF: `docs/media/yuki-demo-preview.gif`
 - Screenshots: `docs/media/shot-*.png`
 - Mark: a circle cut by one stroke (`shell-lab/src/core/icons.js` → `yuki`). Use white on black or black on white only. Don't add colour, outlines or effects.

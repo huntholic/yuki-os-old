@@ -1,6 +1,6 @@
 # Post drafts — copy, edit, post
 
-> Replace `<link>` with your repository / demo link. Attach `docs/media/yuki-demo.mp4` (or the GIF).
+> Replace `<link>` with your repository / demo link. Attach `docs/media/yuki-film.mp4` (or the GIF).
 
 ## LinkedIn
 I've been building **YUKI OS** — a calm, black-and-white desktop where silence is a feature.
@@ -11,8 +11,9 @@ What's working today (as a full shell lab in the browser):
 • Yuki Command (Ctrl K) — apps, files, settings, maths, unit conversion, timers. Offline.
 • Memory Lane — find files the way you remember them: "pdf from last week"
 • Yuki Assist — adds events, notes and timers, but asks permission first and logs every action
-• 15 working apps, keyboard-first, screen-reader labels, high contrast, phone layout
-• 90 unit tests + 163 UI checks
+• Web (Google search, your own web apps) + Software (Chrome, Brave, VLC, Spotify… from Flathub)
+• 17 working apps, keyboard-first, screen-reader labels, high contrast, phone layout
+• 91 unit tests + 174 UI checks
 
 What's next: the native build on Fedora Atomic + KWin + Qt/QML — written, now being brought up on real hardware.
 
@@ -33,7 +34,7 @@ Demo ↓ <link>
 
 5/ Yuki Assist asks before it acts and logs everything. It won't delete your files — ever.
 
-6/ Today it's a full shell lab in the browser (15 apps, 250+ checks). Native build on Fedora + KWin is next. MIT licensed.
+6/ Today it's a full shell lab in the browser (17 apps, 260+ checks). Native build on Fedora + KWin is next. MIT licensed.
 
 ## Reddit (r/unixporn-style or r/linux — check each subreddit's rules first)
 **Title:** [WIP] YUKI OS — a calm black & white desktop concept with spaces, offline command bar and a consent-first assistant (open source)

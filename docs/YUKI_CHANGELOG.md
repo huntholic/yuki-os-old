@@ -2,6 +2,18 @@
 
 Format: Keep a Changelog. Versions follow `0.<stage>.<milestone>` until the first public alpha.
 
+## [0.5.0] — 2026-11-27 — Web, Software, edited film
+
+### Added
+- **Web** app: search with Google (default), DuckDuckGo or Bing, or type an address; quick links; **web apps** — save any site as an app (shows in Command and App Library). Opens real browser tabs.
+- **Software** app: Flathub catalogue (Firefox, Google Chrome, Brave, Chromium, Edge, Telegram, Discord, Signal, Zoom, Thunderbird, LibreOffice, ONLYOFFICE, Obsidian, VS Code, VLC, Spotify, OBS, Kdenlive, Audacity, GIMP, Inkscape, Krita, Blender, Steam, RetroArch) with search, categories, real install commands and Flathub pages. Install is disabled in the lab and says why.
+- Command: "Open <address>" for typed addresses, and "Search Google for …" as a last-place fallback.
+- Native: Firefox kept as default browser (Kinoite base image), Discover shown as "Software", opt-in recommended apps on first boot.
+- Edited demo film (`docs/media/yuki-film.mp4`).
+
+### Changed
+- Pinned apps add Web (migration v3 → v4 only touches the old default set).
+
 ## [0.4.0] — 2026-11-27 — Stages 3–6: apps, intelligence, native kit, public preview
 
 ### Added

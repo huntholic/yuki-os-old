@@ -50,6 +50,10 @@ Low memory, app crash (window must close cleanly and offer reopen), network loss
 - Bug found and fixed by these tests: right-clicking a file opened the desktop menu on top of the file menu (the list redrew under the pointer). The desktop menu now ignores events an app already handled.
 - Static checks only (no build possible here): native JSON/XML/YAML parse, KWin script syntax.
 
+### 0.5.0
+- Unit: **91/91** (adds address-vs-search resolution, unsafe schemes refused, catalogue commands).
+- UI: **174/174**, two consecutive green runs (adds Web search opens a real tab, web apps saved and found by Command, typed address offered, Software search + honest disabled Install + real install command copied, accessible names).
+
 ## 6. Known issues
 | ID | Issue | Severity |
 |---|---|---|
@@ -63,4 +67,6 @@ Low memory, app crash (window must close cleanly and offer reopen), network loss
 | KI-9 | `native/` (image, KWin script, QML shell, services, CI) has never been built or booted | High |
 | KI-10 | Yuki Assist has no language model; it understands a fixed set of requests | Info |
 | KI-11 | Screenshot is a layout snapshot, not a pixel capture | Info |
+| KI-12 | Websites can't be shown inside the lab (sites forbid embedding); Web opens real tabs instead | Info |
+| KI-13 | Software can't install in the lab; it shows real Flathub IDs and commands | Info |
 | KI-5 | Reference wallpapers are unlicensed and labelled; default is the original Ink wallpaper | Info |

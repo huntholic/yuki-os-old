@@ -15,6 +15,8 @@ export const STATUS = [
   ['Files: real files (OPFS), tabs, sort, filter, preview, drag & drop, trash, storage', 'Implemented', 'Private to this browser; native build uses the real disk'],
   ['Memory Lane: search by type, time and words; content with consent', 'Implemented', 'Parser unit-tested'],
   ['Notes, Calendar, Tasks, Terminal, System Monitor, Media, Clipboard, App Library, Daily Brief', 'Implemented', 'Terminal works on YUKI files; Monitor shows browser metrics'],
+  ['Web: search (Google, DuckDuckGo, Bing), addresses, quick links, your own web apps', 'Implemented', 'Opens real browser tabs; sites can’t be embedded'],
+  ['Software: Flathub catalogue, search, real install commands', 'Partial', 'Installing needs YUKI OS (Flatpak); copy command / open Flathub work'],
   ['Screenshot', 'Partial', 'Layout snapshot to PNG; pixel capture needs xdg-desktop-portal'],
   ['Yuki Assist: local intents, permission prompts, action log', 'Implemented', 'No language model in this build'],
   ['Workflows: built-in and your own', 'Implemented', 'Validated; stops safely on failure'],
@@ -39,7 +41,7 @@ export function aboutApp() {
       body.innerHTML = `
         <div class="row" style="gap:14px;align-items:center;margin-bottom:6px">
           <svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" stroke-width="2"/><path d="M18 44 L46 20" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
-          <div><h2 style="margin:0;font-weight:500;font-size:var(--t-xl)">YUKI OS · shell lab 0.4.0</h2><div class="muted">Stages 1–4 in the lab · Stage 5–6 kits written</div></div>
+          <div><h2 style="margin:0;font-weight:500;font-size:var(--t-xl)">YUKI OS · shell lab 0.5.0</h2><div class="muted">Stages 1–4 in the lab · Stage 5–6 kits written</div></div>
         </div>
         <p class="muted" style="max-width:66ch">This is the design and interaction laboratory for YUKI OS, running in your browser. It is <b style="color:var(--t1);font-weight:500">not an operating system</b> and cannot change your hardware or files. The production shell will be Qt/QML on KWin, on a Fedora bootc image — see <span class="mono">docs/YUKI_ARCHITECTURE.md</span>.</p>
         <h3 class="label" style="margin:22px 0 6px">What works in this build</h3>

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Software
+GenericName=Install apps
+Comment=Find and install apps from Flathub
+Exec=plasma-discover --mode Browsing
+Icon=plasmadiscover
+Categories=System;PackageManager;
+Keywords=apps;install;store;flatpak;flathub;chrome;browser;

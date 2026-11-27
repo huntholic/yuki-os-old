@@ -1,0 +1,10 @@
+# Offered (never auto-installed) on first boot by YUKI Welcome. One Flathub ID per line.
+# The person ticks what they want; installs run through Flatpak with permissions shown first.
+com.google.Chrome
+com.brave.Browser
+org.libreoffice.LibreOffice
+org.videolan.VLC
+org.telegram.desktop
+com.spotify.Client
+org.kde.krita
+com.obsproject.Studio

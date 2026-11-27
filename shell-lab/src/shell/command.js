@@ -21,6 +21,8 @@ export function createCommand({ node, scrim, providers, onRun }) {
       if (r.group !== last) { html += `<div class="grp label" role="presentation">${esc(r.group)}</div>`; last = r.group; }
       html += `<div class="item" role="option" id="cr-${i}" data-i="${i}" aria-selected="${i === sel}" ${r.hint ? 'aria-disabled="true"' : ''}>${ic(r.icon ?? 'search')}<span>${esc(r.title)}</span><small>${esc(r.subtitle ?? '')}</small></div>`;
     });
+    const onlyFallback = results.length && results.every(r => r.fallback);
+    if (onlyFallback) html = `<div class="empty" style="padding:14px 20px 6px"><span>No results in YUKI for “${esc(input.value)}”.</span></div>` + html;
     list.innerHTML = results.length ? html : `<div class="empty" style="padding:20px"><span>No results for “${esc(input.value)}”.</span><span class="faint" style="font-size:var(--t-sm)">Try an app, a setting like “contrast”, a space, or a sum like 18*4.</span></div>`;
     input.setAttribute('aria-activedescendant', results.length ? 'cr-' + sel : '');
     list.querySelector('[aria-selected=true]')?.scrollIntoView({ block: 'nearest' });

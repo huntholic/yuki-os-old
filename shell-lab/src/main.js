@@ -27,6 +27,8 @@ import { terminalApp } from './apps/terminal.js';
 import { monitorApp } from './apps/monitor.js';
 import { mediaApp } from './apps/media.js';
 import { clipboardApp, screenshotApp, libraryApp, briefApp } from './apps/extras.js';
+import { webApp, softwareApp, openExternal } from './apps/web.js';
+import { resolve as resolveWeb, looksLikeUrl, hostOf, ENGINES } from './core/web.js';
 import { assistApp } from './apps/assist.js';
 import { createVFS, memoryBackend, opfsBackend, seedHome, typeOf, extOf, dirname, MIME } from './core/vfs.js';
 import { looksLikeFileQuery } from './core/memorylane.js';
@@ -60,7 +62,7 @@ const ctx = { store, bus, toast, shortcuts, resolved: () => resolved, openApp: (
 const apps = {
   files: filesApp(ctx), notes: notesApp(ctx), calendar: calendarApp(ctx), tasks: tasksApp(ctx), terminal: terminalApp(ctx),
   brief: briefApp(ctx), assist: assistApp(ctx), monitor: monitorApp(ctx), media: mediaApp(ctx), clipboard: clipboardApp(ctx),
-  screenshot: screenshotApp(ctx), library: libraryApp(ctx), settings: settingsApp(ctx), welcome: welcomeApp(ctx), about: aboutApp(ctx),
+  screenshot: screenshotApp(ctx), library: libraryApp(ctx), web: webApp(ctx), software: softwareApp(ctx), settings: settingsApp(ctx), welcome: welcomeApp(ctx), about: aboutApp(ctx),
 };
 Object.assign(ctx, { vfs, index, menu, apps, confirm: dialogs.confirm, promptText: dialogs.prompt, pickArea: dialogs.pickArea });
 wm = createWM({ layer: $('#wins'), ghost: $('#ghost'), store, bus, apps, menu, getSpaces: () => store.get('flow.spaces') });
@@ -205,7 +207,8 @@ ctx.runWorkflow = async id => {
 
 // ---- Yuki Command providers ----
 const P = {
-  apps: () => Object.entries(apps).map(([id, a]) => ({ id: 'app-' + id, group: 'Apps', title: a.name, subtitle: 'App', icon: a.icon, keywords: id, suggest: true, run: () => wm.open(id) })),
+  apps: () => [...Object.entries(apps).map(([id, a]) => ({ id: 'app-' + id, group: 'Apps', title: a.name, subtitle: 'App', icon: a.icon, keywords: id + (id === 'web' ? ' browser internet google chrome firefox' : id === 'software' ? ' store install download flathub apps' : ''), suggest: true, run: () => wm.open(id) })),
+    ...store.get('webapps').map(w => ({ id: 'wa-' + w.id, group: 'Apps', title: w.name, subtitle: 'Web app · ' + hostOf(w.url), icon: 'globe', keywords: 'web ' + hostOf(w.url), run: () => openExternal(w.url, ctx) }))],
   settings: () => SETTINGS_INDEX.map(s => ({ id: 'set-' + s.id, group: 'Settings', title: s.title, subtitle: s.real ? 'Settings' : 'Settings · planned', icon: s.icon, keywords: s.keywords, run: () => wm.open('settings', s.id) })),
   spaces: () => flow.spaces().flatMap((s, i) => [
     { id: 'sp-' + s.id, group: 'Spaces', title: `Switch to ${s.name} space`, subtitle: `Alt ${i + 1}`, icon: 'layers', keywords: `space ${s.name} workspace flow go`, suggest: s.id !== flow.current().id && i < 3, run: () => flow.switchTo(s.id) },
@@ -244,6 +247,12 @@ const answers = q => {
     r.results.slice(0, fileish ? 6 : 3).forEach((f, i) => out.push({ id: 'file-' + f.path, group: 'Files', title: f.name, subtitle: (fileish && i === 0 && r.parsed.labels.length ? r.parsed.labels.join(' · ') + ' · ' : '') + (dirname(f.path) === '/' ? 'Home' : dirname(f.path).slice(1)), icon: { folder: 'folder', image: 'image', audio: 'music', video: 'film', text: 'fileText' }[f.type] ?? 'file', run: () => ctx.openFile(f.path) }));
     if (fileish && !r.results.length) out.push({ id: 'files-none', group: 'Files', hint: true, title: 'No files match', subtitle: r.parsed.labels.join(' · '), icon: 'search' });
   }
+  const qt = q.trim();
+  if (qt.length >= 2 && qt !== '?' && !looksLikeMath(q)) {
+    const eng = ENGINES[store.get('webEngine')] ?? ENGINES.google, r = resolveWeb(qt, store.get('webEngine'));
+    if (looksLikeUrl(qt)) out.unshift({ id: 'web-open', group: 'Web', title: `Open ${hostOf(r.url)}`, subtitle: 'New browser tab', icon: 'globe', run: () => openExternal(r.url, ctx) });
+    else out.push({ id: 'web-search', fallback: true, group: 'Web', title: `Search ${eng.name} for “${qt.slice(0, 60)}”`, subtitle: 'New browser tab', icon: 'search', run: () => openExternal(r.url, ctx) });
+  }
   if (q.trim() === '?') out.push(...P.help());
   return out;
 };
@@ -254,7 +263,7 @@ const recentProvider = () => {
 const command = createCommand({
   node: $('#cmd'), scrim: $('#scrim'),
   providers: { static: [P.workflows, P.apps, P.spaces, P.actions, P.settings, P.clipboard, P.help], query: [answers], recent: recentProvider },
-  onRun: item => { if (item.id && !['calc', 'conv', 'timer'].includes(item.id) && !item.id.startsWith('clip-')) store.set('recent', [{ id: item.id }, ...store.get('recent').filter(r => r.id !== item.id)].slice(0, 8)); },
+  onRun: item => { if (item.id && !['calc', 'conv', 'timer', 'web-open', 'web-search'].includes(item.id) && !item.id.startsWith('clip-')) store.set('recent', [{ id: item.id }, ...store.get('recent').filter(r => r.id !== item.id)].slice(0, 8)); },
 });
 
 // ---- taskbar ----
@@ -339,4 +348,4 @@ lockUI.lock();
 runBoot($('#boot'), { reduced: resolved.motion === 'reduced' }).then(() => $('#lkGo')?.focus());
 
 // Read-only handle for automated UI tests.
-window.__yuki = Object.freeze({ store, wm, lock: lockUI, command, flow, notifications, widgets, taskbar: tb, vfs, index, version: '0.4.0' });
+window.__yuki = Object.freeze({ store, wm, lock: lockUI, command, flow, notifications, widgets, taskbar: tb, vfs, index, version: '0.5.0' });

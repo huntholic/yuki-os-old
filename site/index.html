@@ -66,8 +66,8 @@
       <a class="btn pri" href="https://claude.ai/artifact/RJsuJZhn7Tk31mWM7a1dUm">Open the live shell lab</a>
       <a class="btn" href="#status">What works today</a>
     </div>
-    <div class="video"><video controls playsinline preload="metadata" poster="media/poster.jpg" aria-label="YUKI OS demo video, about 75 seconds, with on-screen captions"><source src="media/yuki-demo.mp4" type="video/mp4"></video></div>
-    <p class="note">A short captioned tour. Recorded from the shell lab — no mock-ups, no edits.</p>
+    <div class="video"><video controls playsinline preload="metadata" poster="media/poster.jpg" aria-label="YUKI OS film, 90 seconds, with on-screen titles"><source src="media/yuki-film.mp4" type="video/mp4"></video></div>
+    <p class="note">A 90-second tour. Every frame is the real shell lab — edited for pace, nothing faked.</p>
   </div>
 
   <section id="features"><div class="wrap">
@@ -106,13 +106,15 @@
       <thead><tr><th scope="col">Part</th><th scope="col">Status</th><th scope="col">Notes</th></tr></thead>
       <tbody>
         <tr><td>Desktop, windows, taskbar, spaces, notifications, Command</td><td><span class="tag ok">Working</span></td><td>In the shell lab</td></tr>
-        <tr><td>15 apps — Files, Notes, Calendar, Tasks, Terminal, Monitor, Media and more</td><td><span class="tag ok">Working</span></td><td>Files use private browser storage</td></tr>
+        <tr><td>17 apps — Web, Software, Files, Notes, Calendar, Tasks, Terminal, Monitor, Media and more</td><td><span class="tag ok">Working</span></td><td>Files use private browser storage</td></tr>
         <tr><td>Memory Lane, Yuki Assist, Workflows</td><td><span class="tag ok">Working</span></td><td>Assist has no language model yet — and says so</td></tr>
+        <tr><td>Web — Google search, addresses, your own web apps</td><td><span class="tag ok">Working</span></td><td>Opens real browser tabs</td></tr>
+        <tr><td>Software — Chrome, Brave, VLC, Spotify and more from Flathub</td><td><span class="tag">Install in YUKI OS</span></td><td>Lab copies the real install command; Firefox is built into YUKI OS</td></tr>
         <tr><td>Wi-Fi, Bluetooth, power, real screenshots</td><td><span class="tag">Needs native build</span></td><td>Shown disabled, with the reason</td></tr>
         <tr><td>Installable image (Fedora Atomic + KWin + Qt/QML)</td><td><span class="tag">Written, not booted</span></td><td>Next milestone</td></tr>
       </tbody>
     </table>
-    <p class="note" style="text-align:left">Checked by 90 unit tests and 163 automated UI checks.</p>
+    <p class="note" style="text-align:left">Checked by 91 unit tests and 174 automated UI checks.</p>
   </div></section>
 
   <section id="try"><div class="wrap">
@@ -126,7 +128,7 @@ python3 -m http.server 8080 -d shell-lab
 </main>
 
 <footer><div class="wrap">
-  <span>YUKI OS · public preview 0.4.0 · MIT</span>
+  <span>YUKI OS · public preview 0.5.0 · MIT</span>
   <span>Silence is a feature.</span>
 </div></footer>
 </body>

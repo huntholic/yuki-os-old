@@ -35,8 +35,8 @@ export function terminalApp(ctx) {
         clear: () => { out.replaceChildren(); },
         whoami: () => print('you'),
         date: () => print(new Date().toString()),
-        uname: () => print(`YUKI OS shell lab 0.4.0 (browser) · ${navigator.hardwareConcurrency ?? '?'} logical cores · ${navigator.language}`),
-        neofetch: () => { ['   .-~~~-.     you@yuki', "  /   /   \\    ---------", ` |   /     |   OS: YUKI shell lab 0.4.0`, ` |  /      |   Shell: yuki-term`, '  \\/     _/    Space: ' + flow.current().name, "   '-..-'      Theme: " + document.documentElement.dataset.theme].forEach(l => print(l)); },
+        uname: () => print(`YUKI OS shell lab 0.5.0 (browser) · ${navigator.hardwareConcurrency ?? '?'} logical cores · ${navigator.language}`),
+        neofetch: () => { ['   .-~~~-.     you@yuki', "  /   /   \\    ---------", ` |   /     |   OS: YUKI shell lab 0.5.0`, ` |  /      |   Shell: yuki-term`, '  \\/     _/    Space: ' + flow.current().name, "   '-..-'      Theme: " + document.documentElement.dataset.theme].forEach(l => print(l)); },
         history: () => hist.slice().reverse().forEach((h, i) => print(String(i + 1).padStart(4) + '  ' + h)),
         async ls(a) {
           const long = a.includes('-l'), p = abs(a.find(x => !x.startsWith('-')));

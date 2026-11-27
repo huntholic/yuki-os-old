@@ -149,3 +149,17 @@ test('workflows run in order and stop at the first failure', async () => {
     { silent: v => seen.push('silent'), open: () => { throw new Error('no app'); }, night: () => seen.push('night') });
   assert.equal(r.ok, false); assert.equal(r.failed.type, 'open'); assert.deepEqual(seen, ['silent']);
 });
+
+import { resolve as resolveWeb, looksLikeUrl, hostOf, CATALOGUE } from '../../shell-lab/src/core/web.js';
+test('web: addresses vs searches, never unsafe schemes', () => {
+  assert.equal(resolveWeb('youtube.com').url, 'https://youtube.com/');
+  assert.equal(resolveWeb('https://github.com/x?y=1').kind, 'url');
+  assert.equal(resolveWeb('localhost:8080').url, 'https://localhost:8080/');
+  assert.equal(resolveWeb('best manga pens').url, 'https://www.google.com/search?q=best%20manga%20pens');
+  assert.equal(resolveWeb('weather', 'duckduckgo').url, 'https://duckduckgo.com/?q=weather');
+  for (const bad of ['javascript:alert(1)', 'data:text/html,hi', 'file:///etc/passwd']) assert.equal(resolveWeb(bad).kind, 'search', bad);
+  assert.equal(resolveWeb('   '), null);
+  assert.equal(looksLikeUrl('hello world.com'), false);
+  assert.equal(hostOf('https://www.wikipedia.org/x'), 'wikipedia.org');
+  assert.ok(CATALOGUE.some(a => a.id === 'com.google.Chrome') && CATALOGUE.every(a => a.cmd.startsWith('flatpak install flathub ')));
+});

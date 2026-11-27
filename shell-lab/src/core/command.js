@@ -4,7 +4,7 @@
 // Item: { id, title, subtitle?, icon?, keywords?, group, run?, hint?, suggest?, boost? }
 import { rank } from './fuzzy.js';
 
-export const GROUP_ORDER = ['Answer', 'Recent', 'Workflows', 'Apps', 'Files', 'Spaces', 'Actions', 'Settings', 'Clipboard', 'Help'];
+export const GROUP_ORDER = ['Answer', 'Recent', 'Workflows', 'Apps', 'Files', 'Web', 'Spaces', 'Actions', 'Settings', 'Clipboard', 'Help'];
 
 /**
  * @param {string} q
@@ -26,6 +26,8 @@ export function search(q, providers, { limit = 14 } = {}) {
   // de-duplicate by id, keep first
   const seen = new Set();
   out = out.filter(i => (i.id && seen.has(i.id) ? false : (i.id && seen.add(i.id), true)));
+  // fallbacks (e.g. "Search the web for …") always come last, after everything YUKI found itself
+  out = [...out.filter(i => !i.fallback), ...out.filter(i => i.fallback)];
   // stable group ordering only when the query is empty; with a query, rank order wins but answers stay on top
   if (!query) out.sort((a, b) => GROUP_ORDER.indexOf(a.group) - GROUP_ORDER.indexOf(b.group));
   else out.sort((a, b) => (a.group === 'Answer' ? 0 : 1) - (b.group === 'Answer' ? 0 : 1));

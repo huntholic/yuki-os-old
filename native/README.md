@@ -28,6 +28,13 @@ sudo podman run --rm -it --privileged --security-opt label=type:unconfined_t \
 ```
 Test in a VM first (GNOME Boxes / virt-manager, UEFI, 4 GB RAM, 40 GB disk).
 
+## Browser and apps
+- **Browser:** Firefox is part of the Kinoite base image, so it works offline on first boot. Set as default in `/etc/xdg/mimeapps.list`; people can change it.
+- **Google Chrome, Brave, Edge…** install from **Software** (KDE Discover with the Flatpak backend) or `flatpak install flathub com.google.Chrome`. Note: the Chrome package on Flathub is community-maintained, not built by Google.
+- **Other apps:** Flathub through Software. Each Flatpak runs sandboxed; permissions are shown before install. Terminal tools: `toolbox` / `distrobox`. Rare system packages: `rpm-ostree install` (needs a reboot).
+- **First boot:** Welcome offers `usr/share/yuki/recommended-apps.txt` as tick-boxes. Nothing installs without a tick.
+- **Shell lab equivalents:** the Web app opens real browser tabs; Software shows the same Flathub IDs and copies the exact install command.
+
 ## Update, rollback, recovery
 - Update: `sudo bootc upgrade` (staged; applied on reboot). Channels = image tags `:stable`, `:beta`.
 - Rollback: `sudo bootc rollback` then reboot — the previous image comes back unchanged.

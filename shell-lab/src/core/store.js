@@ -3,14 +3,14 @@
 
 import { defaultSpaces } from './spaces.js';
 
-export const SCHEMA_VERSION = 3;
+export const SCHEMA_VERSION = 4;
 
 export const DEFAULTS = Object.freeze({
   version: SCHEMA_VERSION,
   appearance: { theme: 'dark', accent: 'mono', wallpaper: 'ink', transparency: 'full', customWall: '', wallFit: 'fill', wallMono: true, showRefs: false },
   accessibility: { contrast: 'normal', fontSize: 14, density: 'normal', motion: 'system' },
   windows: {},            // last geometry per app id
-  pinned: ['files', 'notes', 'calendar', 'terminal', 'brief', 'settings'],
+  pinned: ['files', 'web', 'notes', 'calendar', 'terminal', 'brief', 'settings'],
   firstRun: true,
   notifications: { silent: false, allowUrgent: true, quiet: { enabled: false, start: '22:00', end: '07:00' }, perms: {}, volume: 60, sound: true, history: [] },
   quick: { brightness: 100, nightLight: false },
@@ -18,6 +18,8 @@ export const DEFAULTS = Object.freeze({
   recent: [],
   clipboard: [],
   clipboardOn: true,
+  webapps: [],
+  webEngine: 'google',
   events: [],
   workflows: [],
   assist: { perms: {}, log: [] },
@@ -47,6 +49,8 @@ export const MIGRATIONS = {
   1: raw => ({ ...raw, version: 2 }),
   // v2 → v3: Stage 3–4 adds calendar events, custom workflows, Yuki Assist permissions, Memory Lane consent.
   2: raw => ({ ...raw, version: 3, ...(JSON.stringify(raw.pinned) === JSON.stringify(['welcome', 'settings', 'about']) ? { pinned: ['files', 'notes', 'calendar', 'terminal', 'brief', 'settings'] } : {}) }),
+  // v3 → v4: Web app added; pin it only if the person still has the v3 default pins
+  3: raw => ({ ...raw, version: 4, ...(JSON.stringify(raw.pinned) === JSON.stringify(['files', 'notes', 'calendar', 'terminal', 'brief', 'settings']) ? { pinned: ['files', 'web', 'notes', 'calendar', 'terminal', 'brief', 'settings'] } : {}) }),
 };
 
 const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
@@ -107,6 +111,8 @@ export function sanitize(s) {
   f.restore = ['ask', 'always', 'never'].includes(f.restore) ? f.restore : 'ask';
   s.recent = (Array.isArray(s.recent) ? s.recent : []).filter(r => isObj(r) && typeof r.id === 'string').slice(0, 8);
   s.clipboardOn = bool(s.clipboardOn, true);
+  s.webEngine = pick(s.webEngine, ['google', 'duckduckgo', 'bing'], 'google');
+  s.webapps = (Array.isArray(s.webapps) ? s.webapps : []).filter(w => isObj(w) && typeof w.name === 'string' && typeof w.url === 'string' && /^https?:\/\//i.test(w.url)).slice(0, 40).map(w => ({ id: String(w.id || w.url).slice(0, 80), name: w.name.slice(0, 40), url: w.url.slice(0, 2000) }));
   s.vfsSeeded = bool(s.vfsSeeded, false);
   s.events = (Array.isArray(s.events) ? s.events : []).filter(e => isObj(e) && typeof e.title === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(e.date)).slice(0, 500)
     .map(e => ({ id: String(e.id ?? Math.random()), title: e.title.slice(0, 120), date: e.date, time: /^([01]\d|2[0-3]):[0-5]\d$/.test(e.time) ? e.time : '', dur: num(e.dur, 5, 1440, 60), note: typeof e.note === 'string' ? e.note.slice(0, 500) : '' }));

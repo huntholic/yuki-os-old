@@ -1,0 +1,6 @@
+# Default browser = Firefox (in the base image). Changing it in Settings writes the user's own
+# ~/.config/mimeapps.list, which overrides this file.
+[Default Applications]
+x-scheme-handler/http=org.mozilla.firefox.desktop
+x-scheme-handler/https=org.mozilla.firefox.desktop
+text/html=org.mozilla.firefox.desktop

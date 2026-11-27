@@ -4,7 +4,7 @@
 
 ![YUKI desktop with the Ensō wallpaper](docs/media/shot-desktop.png)
 
-**▶ Demo video (75 s):** [`docs/media/yuki-demo.mp4`](docs/media/yuki-demo.mp4)
+**▶ Film (90 s):** [`docs/media/yuki-film.mp4`](docs/media/yuki-film.mp4)
 
 ---
 
@@ -14,7 +14,7 @@ YUKI OS is a Linux-based operating system in progress. This repository contains:
 
 | | Status |
 |---|---|
-| **Shell lab** — the full desktop experience, running in a browser | ✅ Works today. Tested: 90 unit tests, 163 UI checks |
+| **Shell lab** — the full desktop experience, running in a browser | ✅ Works today. Tested: 91 unit tests, 174 UI checks |
 | **Design system** — one token file → CSS and Qt/QML | ✅ Works today |
 | **Native kit** — Fedora bootc image, KWin script, QML shell, services | ⚠️ Written, **not yet built or booted** |
 
@@ -42,6 +42,8 @@ No install, no build, no dependencies, no network calls.
 
 **Yuki Command** (`Ctrl K`) — apps, files, settings, spaces, actions, workflows, maths, unit conversion, timers, clipboard, recent. Offline; ranks 5,000 items in ~15 ms.
 
+**Browser & apps** — **Web** searches Google (or DuckDuckGo/Bing), opens addresses and lets you save any site as an app. **Software** lists Flathub apps — Chrome, Brave, Firefox, VLC, Spotify, LibreOffice, Krita, Steam… — with the real install command. In YUKI OS, Firefox is built in and Software installs Flatpaks in one click.
+
 **Apps** — Files (real private storage, tabs, preview, Trash with restore), Notes (Markdown), Calendar, Tasks, Terminal (real commands on your files), System Monitor, Media, Clipboard, Screenshot, App Library, Daily Brief, Settings, Welcome, About.
 
 **Intelligence, with consent**
@@ -55,6 +57,7 @@ No install, no build, no dependencies, no network calls.
 |---|---|
 | ![Command](docs/media/shot-command.png) | ![Memory Lane](docs/media/shot-memory-lane.png) |
 | ![Yuki Assist asks first](docs/media/shot-assist.png) | ![Daily Brief](docs/media/shot-brief.png) |
+| ![Web](docs/media/shot-web.png) | ![Software](docs/media/shot-software.png) |
 | ![Terminal](docs/media/shot-terminal.png) | ![Your own wallpaper](docs/media/shot-custom-wallpaper.png) |
 
 ## Keyboard
@@ -64,7 +67,7 @@ No install, no build, no dependencies, no network calls.
 ```bash
 tools/check.sh      # tokens up to date → unit tests → UI tests (Playwright + Chrome)
 ```
-Last verified (27 Nov 2026): **90/90 unit**, **163/163 UI checks**, two consecutive green runs. CI: `.github/workflows/ci.yml`.
+Last verified (27 Nov 2026): **91/91 unit**, **174/174 UI checks**, two consecutive green runs. CI: `.github/workflows/ci.yml`.
 
 ## Repository
 | Path | What |
@@ -75,7 +78,7 @@ Last verified (27 Nov 2026): **90/90 unit**, **163/163 UI checks**, two consecut
 | `native/` | Stage 5 kit — image, KWin, QML, services (unverified) |
 | `tests/` | Unit (Node) and UI (Playwright) suites |
 | `press/` | Press kit and post drafts |
-| `tools/demo/record.py` | Re-records the demo video |
+| `tools/demo/` | `capture.py` + `film/render.py` re-make the film |
 
 ## Roadmap
 Stages 1–4 done in the lab · Stage 5 written, needs a Linux build machine · Stage 6 public preview (this). Next: boot the image in a VM, real QML components, a screen-reader audit with real users, original wallpaper set by an artist, a local model behind Assist's permission layer. Details: `docs/YUKI_ROADMAP.md`.
